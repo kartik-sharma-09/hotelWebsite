@@ -1,37 +1,54 @@
-import { useState, useEffect } from 'react';
-import { supabase } from '../lib/supabase';
+import { useState } from 'react';
 import '../styles/Rooms.css';
 
 function Rooms() {
-  const [rooms, setRooms] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchRooms();
-  }, []);
-
-  async function fetchRooms() {
-    try {
-      const { data } = await supabase
-        .from('rooms')
-        .select('*')
-        .order('price');
-
-      setRooms(data || []);
-    } catch (error) {
-      console.error('Error fetching rooms:', error);
-    } finally {
-      setLoading(false);
+  const [rooms] = useState([
+    {
+      id: 1,
+      name: 'Executive Suite',
+      price: 180,
+      description: 'A spacious suite designed for business executives.',
+      size: '45m²',
+      capacity: 2,
+      image_url: 'https://via.placeholder.com/600x400',
+      amenities: [
+        'Free Wi-Fi',
+        'King Size Bed',
+        'Work Desk',
+        'Mini Bar',
+        'Air Conditioning'
+      ]
+    },
+    {
+      id: 2,
+      name: 'Deluxe Room',
+      price: 120,
+      description: 'Modern and comfortable room for a productive stay.',
+      size: '32m²',
+      capacity: 2,
+      image_url: 'https://via.placeholder.com/600x400',
+      amenities: [
+        'Free Wi-Fi',
+        'Queen Size Bed',
+        'Smart TV',
+        'Room Service'
+      ]
+    },
+    {
+      id: 3,
+      name: 'Standard Room',
+      price: 90,
+      description: 'Comfortable room with essential amenities.',
+      size: '28m²',
+      capacity: 1,
+      image_url: 'https://via.placeholder.com/600x400',
+      amenities: [
+        'Free Wi-Fi',
+        'Single Bed',
+        'Work Desk'
+      ]
     }
-  }
-
-  if (loading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-      </div>
-    );
-  }
+  ]);
 
   return (
     <div className="rooms-page">
@@ -51,8 +68,13 @@ function Rooms() {
             {rooms.map((room) => (
               <div key={room.id} className="room-card-full">
                 <div className="room-image-container">
-                  <img src={room.image_url} alt={room.name} className="room-image-large" />
+                  <img
+                    src={room.image_url}
+                    alt={room.name}
+                    className="room-image-large"
+                  />
                 </div>
+
                 <div className="room-content">
                   <div className="room-header">
                     <h2 className="room-title">{room.name}</h2>
@@ -71,7 +93,9 @@ function Rooms() {
                     </div>
                     <div className="spec">
                       <span className="spec-label">Capacity:</span>
-                      <span className="spec-value">{room.capacity} Guests</span>
+                      <span className="spec-value">
+                        {room.capacity} Guests
+                      </span>
                     </div>
                   </div>
 

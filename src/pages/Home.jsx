@@ -1,38 +1,49 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
 import '../styles/Home.css';
 
 function Home() {
-  const [amenities, setAmenities] = useState([]);
-  const [featuredRooms, setFeaturedRooms] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  async function fetchData() {
-    try {
-      const { data: amenitiesData } = await supabase
-        .from('amenities')
-        .select('*')
-        .order('name');
-
-      const { data: roomsData } = await supabase
-        .from('rooms')
-        .select('*')
-        .eq('featured', true)
-        .order('price');
-
-      setAmenities(amenitiesData || []);
-      setFeaturedRooms(roomsData || []);
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    } finally {
-      setLoading(false);
+  const [amenities] = useState([
+    {
+      id: 1,
+      name: 'Free Wi-Fi',
+      description: 'High-speed internet access throughout the hotel.',
+      icon: 'wifi'
+    },
+    {
+      id: 2,
+      name: 'Conference Rooms',
+      description: 'Fully equipped rooms for meetings and events.',
+      icon: 'presentation'
+    },
+    {
+      id: 3,
+      name: 'Restaurant',
+      description: 'Fine dining with international cuisine.',
+      icon: 'restaurant'
     }
-  }
+  ]);
+
+  const [featuredRooms] = useState([
+    {
+      id: 1,
+      name: 'Executive Suite',
+      description: 'Spacious suite ideal for business travelers.',
+      size: '45m²',
+      capacity: 2,
+      price: 180,
+      image_url: 'https://via.placeholder.com/400x250'
+    },
+    {
+      id: 2,
+      name: 'Deluxe Room',
+      description: 'Comfortable room with modern amenities.',
+      size: '32m²',
+      capacity: 2,
+      price: 120,
+      image_url: 'https://via.placeholder.com/400x250'
+    }
+  ]);
 
   const iconMap = {
     wifi: '📶',
@@ -42,14 +53,6 @@ function Home() {
     dumbbell: '🏋️',
     bus: '🚌'
   };
-
-  if (loading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="home">
@@ -69,19 +72,11 @@ function Home() {
 
       <section className="about">
         <div className="container">
-          <div className="about-content">
-            <h2 className="section-title">About Metropolitan Business Hotel</h2>
-            <p className="about-text">
-              Strategically located in the heart of the business district, Metropolitan Business Hotel
-              has been the preferred choice for corporate travelers and executives for over two decades.
-              Our commitment to excellence ensures that every stay is productive, comfortable, and memorable.
-            </p>
-            <p className="about-text">
-              With 200+ rooms, dedicated conference facilities, and a team of hospitality professionals,
-              we provide everything you need to conduct business seamlessly while enjoying the comforts
-              of a premium hotel experience.
-            </p>
-          </div>
+          <h2 className="section-title">About Metropolitan Business Hotel</h2>
+          <p className="about-text">
+            Strategically located in the heart of the business district, Metropolitan Business Hotel
+            has been the preferred choice for corporate travelers for over two decades.
+          </p>
         </div>
       </section>
 
@@ -91,7 +86,9 @@ function Home() {
           <div className="amenities-grid">
             {amenities.map((amenity) => (
               <div key={amenity.id} className="amenity-card">
-                <div className="amenity-icon">{iconMap[amenity.icon] || '✨'}</div>
+                <div className="amenity-icon">
+                  {iconMap[amenity.icon] || '✨'}
+                </div>
                 <h3 className="amenity-name">{amenity.name}</h3>
                 <p className="amenity-description">{amenity.description}</p>
               </div>
@@ -106,24 +103,36 @@ function Home() {
           <div className="rooms-grid">
             {featuredRooms.map((room) => (
               <div key={room.id} className="room-card">
-                <img src={room.image_url} alt={room.name} className="room-image" />
+                <img
+                  src={room.image_url}
+                  alt={room.name}
+                  className="room-image"
+                />
                 <div className="room-details">
                   <h3 className="room-name">{room.name}</h3>
                   <p className="room-description">{room.description}</p>
                   <div className="room-info">
-                    <span className="room-size">{room.size}</span>
-                    <span className="room-capacity">{room.capacity} Guests</span>
+                    <span>{room.size}</span>
+                    <span>{room.capacity} Guests</span>
                   </div>
                   <div className="room-footer">
-                    <span className="room-price">${room.price}<span className="per-night">/night</span></span>
-                    <Link to="/rooms" className="btn-secondary">View Details</Link>
+                    <span className="room-price">
+                      ${room.price}
+                      <span className="per-night">/night</span>
+                    </span>
+                    <Link to="/rooms" className="btn-secondary">
+                      View Details
+                    </Link>
                   </div>
                 </div>
               </div>
             ))}
           </div>
+
           <div className="view-all">
-            <Link to="/rooms" className="btn-primary">View All Rooms</Link>
+            <Link to="/rooms" className="btn-primary">
+              View All Rooms
+            </Link>
           </div>
         </div>
       </section>
